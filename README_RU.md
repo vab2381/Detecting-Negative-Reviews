@@ -1,6 +1,6 @@
 # Классификация негативных отзывов
 
-[English version](README.md) · [**Открыть тетрадку**](negative_review_classification_RU.ipynb)
+[English version](README.md) · [**Открыть полный анализ**](negative_review_classification_RU.ipynb)
 
 ## Исходная задача
 

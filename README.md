@@ -1,6 +1,6 @@
 # Negative Review Classification
 
-[Русская версия](README_RU.md) · [**Open notebook**](negative_review_classification_EN.ipynb)
+[Русская версия](README_RU.md) · [**Full analysis in Russian**](negative_review_classification_RU.ipynb) · [English notebook overview](negative_review_classification_EN.ipynb)
 
 ## Business objective
 
