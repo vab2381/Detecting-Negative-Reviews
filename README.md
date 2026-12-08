@@ -42,4 +42,4 @@ Averaging embeddings discards word order, which can obscure negation or context 
 
 ## Project materials
 
-- [Analysis notebook](negative_review_classification_EN.ipynb)
+- [English notebook overview](negative_review_classification_EN.ipynb)
