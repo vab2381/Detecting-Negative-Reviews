@@ -1,10 +1,24 @@
 # Negative Review Classification
 
-[Русская версия](README_RU.md) · [**Full analysis in Russian**](negative_review_classification_RU.ipynb) · [English notebook overview](negative_review_classification_EN.ipynb)
+[Русская версия](README_RU.md) · [Russian notebook](negative_review_classification_RU.ipynb) · [English notebook](negative_review_classification_EN.ipynb)
 
 ## Business objective
 
 The project identifies negative reviews to prioritize manual follow-up. It compares engineered numeric and categorical features with learned token embeddings on a sample where negative reviews are uncommon. **PR-AUC** is the primary metric because it captures the precision–recall trade-off.
+
+## Classification task
+
+This is binary review classification, with low user ratings as the positive class. PR-AUC is the primary metric.
+
+## Data and evaluation design
+
+The observation unit is one review, and about **9%** of reviews are labeled negative. Both approaches use the same stratified **70/15/15** split. Scaling, encoding, and vocabulary are learned on training data. Model configuration and epoch are selected on validation. The text input is limited to **124 tokens**, the 95th percentile of training reviews. Longer reviews are clipped, and padded positions are masked in pooling.
+
+## Experiments
+
+1. **Feature-based MLP.** The baseline, deeper, and regularized variants use numeric and categorical features. The regularized model gives the best validation PR-AUC of **0.4223**. The deeper version shows no clear gain.
+2. **Text embeddings.** Tokens have learned 32-dimensional embeddings. Masked mean pooling forms a single review vector before the dense classifier. The best validation epoch reaches **0.7491 PR-AUC**.
+3. **Error comparison.** The saved analysis inspects false alarms and missed negative reviews. At the recorded threshold, the embedding model improves precision and recall together on test.
 
 ## Held-out results
 
@@ -24,16 +38,6 @@ The linked notebooks show saved results from the original run, including selecte
 
 ![Comparison of test metrics across the two modeling approaches](results.png)
 
-## Data and evaluation design
-
-The observation unit is one review, and about **9%** of reviews are labeled negative. Both approaches use the same stratified **70/15/15** split. Scaling, encoding, and vocabulary are learned on training data. Model configuration and epoch are selected on validation. The text input is limited to **124 tokens**, the 95th percentile of training reviews. Longer reviews are clipped, and padded positions are masked in pooling.
-
-## Experiments
-
-1. **Feature-based MLP.** The baseline, deeper, and regularized variants use numeric and categorical features. The regularized model gives the best validation PR-AUC of **0.4223**. The deeper version shows no clear gain.
-2. **Text embeddings.** Tokens have learned 32-dimensional embeddings. Masked mean pooling forms a single review vector before the dense classifier. The best validation epoch reaches **0.7491 PR-AUC**.
-3. **Error comparison.** The saved analysis inspects false alarms and missed negative reviews. At the recorded threshold, the embedding model improves precision and recall together on test.
-
 ## Interpretation
 
 Averaging embeddings discards word order, which can obscure negation or context in long reviews. A triage threshold depends on review capacity and the cost of a missed complaint. New review streams should be checked for changes in language and negative feedback prevalence. Source review records are excluded.
@@ -42,4 +46,4 @@ Averaging embeddings discards word order, which can obscure negation or context 
 
 ## Project materials
 
-- [English notebook overview](negative_review_classification_EN.ipynb)
+- [English notebook](negative_review_classification_EN.ipynb)
